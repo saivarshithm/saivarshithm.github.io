@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MediaPicture from '../../components/MediaPicture.astro';
+import Reveal from '../../components/Reveal.astro';
+import { projects } from '../../content/projects';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      next: projects[(index + 1) % projects.length],
+      nextIndex: ((index + 1) % projects.length) + 1,
+    },
+  }));
+}
+
+const { project, next, nextIndex } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} — ${site.name}`}
+  description={project.overview}
+  theme="dark"
+  homeHref="/"
+>
+  <section
+    class="section detail-hero"
+    data-theme="dark"
+    data-section="projects"
+    data-nav-theme="dark"
+  >
+    <div class="container">
+      <a class="detail-back line-link" href="/#projects">
+        <span class="line-link-arrow" aria-hidden="true">←</span>
+        <span>All projects</span>
+      </a>
+
+      <Reveal
+        as="h1"
+        class="display detail-title"
+        text={project.title}
+        lines={[project.title]}
+        mode="lines"
+      />
+
+      <dl class="detail-meta">
+        <div>
+          <dt>Index</dt>
+          <dd>{project.index}</dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd>{project.category}</dd>
+        </div>
+        <div>
+          <dt>Tool</dt>
+          <dd>{project.tool}</dd>
+        </div>
+        <div>
+          <dt>Discipline</dt>
+          <dd>{project.discipline}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section detail-body" data-theme="light" data-nav-theme="light">
+    <div class="container detail-overview">
+      <div class="micro detail-overview-label">Overview / {project.role}</div>
+      <div class="detail-overview-copy">
+        <Reveal as="p" text={project.overview} mode="words" stagger={0.025} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section detail-body" data-theme="light" data-nav-theme="light">
+    <div class="container">
+      <figure class="media-frame media-frame--parallax detail-plate" data-parallax>
+        <MediaPicture
+          name={project.image.name}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          sizes="(max-width: 60rem) 100vw, 88vw"
+        />
+      </figure>
+      <div class="meta-footer" style="padding-inline: 0; border: 0;">
+        <span class="micro">Figure — {project.image.alt}</span>
+        {project.externalUrl && (
+          <a class="line-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">
+            View repository <span class="line-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section detail-next"
+    data-theme="blue"
+    data-nav-theme="blue"
+    aria-labelledby="next-heading"
+  >
+    <div class="container">
+      <span class="micro">Next / {String(nextIndex).padStart(2, '0')}</span>
+      <a class="display detail-next-title line-link" href={`/projects/${next.slug}`}>
+        <span id="next-heading">{next.title}</span>
+        <span class="line-link-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="container"><footer class="meta-footer detail-footer">
+      <span>{site.copyright}</span>
+      <div class="meta-footer-links">
+        <a class="line-link" href="/#contact">Contact</a>
+        <a class="line-link" href="/#hero">Home</a>
+      </div>
+    </footer></div>
+  </section>
+</BaseLayout>

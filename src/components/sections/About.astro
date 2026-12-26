@@ -1,0 +1,95 @@
+---
+import { site } from '../../config/site';
+import MediaPicture from '../MediaPicture.astro';
+import Reveal from '../Reveal.astro';
+import type { Theme } from '../../types';
+
+export interface Props {
+  theme: Theme;
+  index?: string;
+}
+
+const { theme, index = '02' } = Astro.props;
+
+const statementLines = ['How does a circuit', 'behave under load?'];
+const statement = statementLines.join(' ');
+---
+
+<section
+  id="about"
+  class="section about"
+  data-theme={theme}
+  data-section="about"
+  data-nav-theme={theme}
+  aria-labelledby="about-heading"
+>
+  <div class="container">
+    <div class="micro" style="color: var(--muted); margin-bottom: clamp(2rem, 5vh, 4rem);">
+      {index} — About
+    </div>
+
+    <Reveal
+      as="h2"
+      id="about-heading"
+      class="display about-statement"
+      text={statement}
+      
+      mode="words"
+      scrub={true}
+      stagger={0.04}
+    />
+
+    <div class="about-layout">
+      <figure class="about-visual">
+        <div class="media-frame about-visual-frame">
+          <MediaPicture
+            name="saivarshith-square"
+            folder=""
+            alt="Saivarshith Mitukula"
+            width={1200}
+            height={1200}
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 60rem) 80vw, 38vw"
+          />
+        </div>
+        <figcaption class="about-visual-caption">
+          <span>Fig. 01 — Saivarshith Mitukula</span>
+          <span>NITK Surathkal</span>
+        </figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <Reveal
+          as="p"
+          text="At NITK Surathkal, I work on both sides of a circuit board. In Verilog, I trace how an instruction moves through a processor. In SPICE, I study how a converter responds when its input voltage changes."
+          mode="words"
+          stagger={0.025}
+        />
+        <Reveal
+          as="p"
+          text="I compare simulations with what I can measure on the bench. For my wireless power project, that meant modeling the coils in 3D and building a prototype to study how the magnetic field crosses the gap."
+          mode="fade"
+        />
+
+        <dl class="fact-list">
+          <div class="fact-row">
+            <dt>Discipline</dt>
+            <dd>{site.role}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Based in</dt>
+            <dd>{site.location}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Institute</dt>
+            <dd>{site.availability}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Contact</dt>
+            <dd><a class="line-link" href={site.contact.href}>{site.contact.label}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

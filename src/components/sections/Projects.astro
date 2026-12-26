@@ -1,0 +1,108 @@
+---
+import { projects } from '../../content/projects';
+import MediaPicture from '../MediaPicture.astro';
+import Reveal from '../Reveal.astro';
+import type { Theme } from '../../types';
+
+export interface Props {
+  theme: Theme;
+  index?: string;
+}
+
+const { theme, index = '03' } = Astro.props;
+const lead = 'Selected work, presented as a single index.';
+---
+
+<section
+  id="projects"
+  class="section projects"
+  data-theme={theme}
+  data-section="projects"
+  data-nav-theme={theme}
+  aria-labelledby="projects-heading"
+>
+  <div class="container">
+    <div class="projects-head">
+      <Reveal
+        as="h2"
+        id="projects-heading"
+        class="projects-lead"
+        text={lead}
+        lines={['Selected work,', 'presented as a', 'single index.']}
+        mode="lines"
+      />
+      <div class="projects-head-aside">
+        <span class="micro projects-count">{String(projects.length).padStart(2, '0')} Entries</span>
+        <a class="arrow-button" href={`/projects/${projects[0].slug}`}>
+          <span>First project</span>
+          <span class="arrow-button-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 13L13 3M5 3h8v8" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="projects-browser" data-project-browser>
+      <ul class="project-index" aria-label="Project index">
+        {projects.map((project, i) => (
+          <li>
+            <a
+              class="project-row"
+              href={`/projects/${project.slug}`}
+              data-project-row
+              data-index={String(i)}
+              data-active={i === 0 ? 'true' : undefined}
+            >
+              <span class="project-row-num">{project.index}</span>
+              <span>
+                <span class="project-row-title">{project.title}</span>
+                <span class="project-row-category">{project.category}</span>
+              </span>
+              <span class="project-row-year">{project.tool}</span>
+              <span class="project-row-mobile-preview" aria-hidden="true">
+                <MediaPicture
+                  name={project.image.name}
+                  alt=""
+                  width={project.image.width}
+                  height={project.image.height}
+                  widths={[480, 800, 1200, 1600]}
+                  sizes="(max-width: 60rem) 92vw, 0px"
+                />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="project-stage" data-project-stage aria-hidden="true">
+        <div class="project-stage-frame">
+          {projects.map((project, i) => (
+            <div
+              class="project-stage-layer"
+              data-stage-layer={String(i)}
+              data-current={i === 0 ? 'true' : undefined}
+            >
+              <MediaPicture
+                name={project.image.name}
+                alt=""
+                width={project.image.width}
+                height={project.image.height}
+                sizes="(max-width: 60rem) 100vw, 50vw"
+              />
+            </div>
+          ))}
+        </div>
+        <div class="project-stage-caption">
+          {projects.map((project, i) => (
+            <span data-stage-caption={String(i)} hidden={i !== 0}>
+              <strong>{project.title}</strong> — {project.tagline}
+            </span>
+          ))}
+          <span class="micro">{index} — Stage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

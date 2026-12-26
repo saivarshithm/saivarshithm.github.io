@@ -1,0 +1,58 @@
+---
+export interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div';
+  /** Full semantic text announced to assistive technology and indexed by crawlers. */
+  text: string;
+  /** Explicit line breaks for editorial typography. */
+  lines?: string[];
+  mode?: 'lines' | 'words' | 'fade';
+  scrub?: boolean;
+  stagger?: number;
+  class?: string;
+  id?: string;
+}
+
+const {
+  as = 'p',
+  text,
+  lines,
+  mode = 'lines',
+  scrub = false,
+  stagger = 0.06,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const Tag = as;
+const rows = lines ?? [text];
+---
+
+<Tag
+  id={id}
+  class={className}
+  data-reveal={mode}
+  data-reveal-scrub={scrub ? 'true' : undefined}
+  data-reveal-stagger={String(stagger)}
+>
+  <span class="sr-only">{text}</span>
+  {mode === 'fade' ? (
+    <span class="reveal-fade" aria-hidden="true">{text}</span>
+  ) : (
+    rows.map((line) =>
+      mode === 'lines' ? (
+        <span class="reveal-mask" aria-hidden="true">
+          <span class="reveal-inner">{line}</span>
+        </span>
+      ) : (
+        <span aria-hidden="true">
+          {line.split(' ').map((word, index) => (
+            <>
+              {index > 0 ? ' ' : ''}
+              <span class="reveal-word"><span class="reveal-inner">{word}</span></span>
+            </>
+          ))}
+        </span>
+      ),
+    )
+  )}
+</Tag>

@@ -1,0 +1,71 @@
+---
+import { site } from '../config/site';
+import type { SectionConfig } from '../config/sections';
+
+export interface Props {
+  sections: SectionConfig[];
+  currentPath?: string;
+  homeHref?: string;
+}
+
+const { sections, currentPath = '/', homeHref = '/' } = Astro.props;
+const labelled = sections.filter((section) => section.enabled && section.navLabel);
+const isHome = currentPath === '/' || currentPath === '';
+---
+
+<header class="site-nav" id="site-nav" data-nav-root transition:persist="site-nav">
+  <a class="nav-mark" href={homeHref} aria-label={`${site.name} — home`} data-nav-mark>
+    {site.name}
+  </a>
+
+  <nav class="nav-links" aria-label="Primary navigation" data-nav-links>
+    {labelled.map((section, index) => (
+      <a
+        class="nav-link"
+        href={`${homeHref}#${section.id}`}
+        data-nav-link={section.id}
+        aria-current={isHome && index === 0 ? 'true' : undefined}
+      >
+        {section.navLabel}
+      </a>
+    ))}
+  </nav>
+
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    aria-label="Open menu"
+    data-menu-toggle
+  >
+    <span data-menu-label>Menu</span>
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+  </button>
+</header>
+
+<div
+  class="mobile-menu"
+  id="mobile-menu"
+  data-mobile-menu
+  data-open="false"
+  aria-hidden="true"
+  transition:persist="mobile-menu"
+>
+  <nav aria-label="Mobile navigation">
+    <ul class="mobile-menu-list">
+      {labelled.map((section, index) => (
+        <li>
+          <a class="mobile-menu-link" href={`${homeHref}#${section.id}`} data-menu-link>
+            {section.navLabel}
+            <span>{String(index + 1).padStart(2, '0')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="mobile-menu-meta">
+    <span>{site.location}</span>
+    <a href={site.contact.href}>{site.contact.label}</a>
+  </div>
+</div>

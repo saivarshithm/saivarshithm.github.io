@@ -1,0 +1,102 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../config/site';
+import SiteNav from '../components/SiteNav.astro';
+import { sections } from '../config/sections';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/sections.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  theme?: 'blue' | 'dark' | 'light';
+  ogImage?: string;
+  homeHref?: string;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  theme = 'blue',
+  ogImage = '/images/og.png',
+  homeHref = '/',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogUrl = new URL(ogImage, site.url).href;
+const isHome = Astro.url.pathname === '/';
+---
+
+<!doctype html>
+<html lang="en" data-motion="ready" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2454FF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <script is:inline>
+      // Reveal states are applied by CSS only while motion is allowed and JS is alive.
+      (() => {
+        const root = document.documentElement;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          root.removeAttribute('data-motion');
+        } else {
+          window.setTimeout(() => {
+            if (!window.__motionReady) root.removeAttribute('data-motion');
+          }, 2000);
+        }
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteNav sections={sections} currentPath={Astro.url.pathname} homeHref={homeHref} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <div class="page-curtain" data-curtain aria-hidden="true">
+      {Array.from({ length: 9 }, () => <span class="page-curtain-panel"></span>)}
+    </div>
+
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+export interface Props {
+  /** Basename in /public/images/projects or /public/images */
+  name: string;
+  alt: string;
+  width: number;
+  height: number;
+  folder?: 'projects' | '';
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  name,
+  alt,
+  width,
+  height,
+  folder = 'projects',
+  sizes = '(max-width: 60rem) 100vw, 50vw',
+  widths = [480, 800, 1200, 1600],
+  eager = false,
+  class: className = '',
+} = Astro.props;
+
+const base = folder ? `/images/${folder}/${name}` : `/images/${name}`;
+const avifSrcSet = widths.map((w) => `${base}-${w}.avif ${w}w`).join(', ');
+const webpSrcSet = widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+const largest = widths[widths.length - 1];
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+  <img
+    src={`${base}-${largest}.webp`}
+    alt={alt}
+    width={width}
+    height={height}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</picture>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+
+const title = `Page not found — ${site.name}`;
+---
+
+<BaseLayout title={title} description="The page you requested could not be found." theme="blue">
+  <section
+    class="section not-found"
+    data-theme="blue"
+    data-section="hero"
+    data-nav-theme="blue"
+    aria-labelledby="not-found-heading"
+  >
+    <div class="container">
+      <span class="micro">Error 404</span>
+      <h1 class="display not-found-code" id="not-found-heading">404</h1>
+      <div class="not-found-body">
+        <p style="max-width: 34ch;">This page does not exist. Return to the index to continue.</p>
+        <a class="arrow-button" href="/">
+          <span>Back to home</span>
+          <span class="arrow-button-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 13L13 3M5 3h8v8" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="container meta-footer" style="padding-inline: 0; margin-top: 4rem;">
+      <span>{site.copyright}</span>
+      <a class="line-link" href={site.contact.href}>{site.contact.label}</a>
+    </div>
+  </section>
+</BaseLayout>

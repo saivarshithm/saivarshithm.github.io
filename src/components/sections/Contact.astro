@@ -1,0 +1,62 @@
+---
+import { site } from '../../config/site';
+import Reveal from '../Reveal.astro';
+import type { Theme } from '../../types';
+
+export interface Props {
+  theme: Theme;
+  index?: string;
+}
+
+const { theme, index = '04' } = Astro.props;
+const statement = 'Have something in mind? Let’s begin.';
+---
+
+<footer
+  id="contact"
+  class="section section--full contact"
+  data-theme={theme}
+  data-section="contact"
+  data-nav-theme={theme}
+  aria-labelledby="contact-heading"
+>
+  <div class="container contact-top micro">
+    <span>{index} — Contact</span>
+    <span>{site.availability}</span>
+  </div>
+
+  <div class="container">
+    <Reveal
+      as="h2"
+      id="contact-heading"
+      class="display contact-statement"
+      text={statement}
+      lines={['Have something', 'in mind?', 'Let’s begin.']}
+      mode="lines"
+    />
+    <a class="contact-email line-link" href={site.contact.href}>
+      <span>{site.contact.label}</span>
+      <span class="line-link-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="container contact-bottom">
+    <nav class="contact-socials" aria-label="Social links">
+      {site.socials.map((social) => (
+        <a
+          class="line-link"
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {social.label}
+          <span class="line-link-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+    <div class="contact-legal">
+      <span>{site.copyright}</span>
+      <a class="line-link" href="#hero">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+:root {
+  /* Brand palette */
+  --blue: #2454ff;
+  --black: #101010;
+  --white: #f5f5f2;
+  --grey: #939393;
+
+  /* Type */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  --text-display: clamp(4.25rem, 15vw, 16.5rem);
+  --text-section: clamp(2.5rem, 7.2vw, 7.5rem);
+  --text-lead: clamp(1.5rem, 3vw, 3.125rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.125rem);
+  --text-small: clamp(0.78rem, 0.85vw, 0.9rem);
+  --text-micro: 0.75rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 3.4vw, 3.75rem);
+  --max-width: 1840px;
+  --space-unit: clamp(1rem, 2vw, 2rem);
+  --section-pad: clamp(5rem, 10vh, 9rem);
+
+  /* Motion — one shared language */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --dur-fast: 0.3s;
+  --dur-base: 0.6s;
+  --dur-slow: 0.9s;
+}
+
+/* Full-bleed colour fields */
+[data-theme='blue'] {
+  --surface: var(--blue);
+  --ink: var(--white);
+  --muted: rgba(245, 245, 242, 0.94);
+  --rule: rgba(245, 245, 242, 0.28);
+  --accent: var(--black);
+  --contrast-surface: var(--white);
+}
+
+[data-theme='dark'] {
+  --surface: var(--black);
+  --ink: var(--white);
+  --muted: var(--grey);
+  --rule: rgba(245, 245, 242, 0.18);
+  --accent: var(--blue);
+  --contrast-surface: var(--white);
+}
+
+[data-theme='light'] {
+  --surface: var(--white);
+  --ink: var(--black);
+  --muted: #656565;
+  --rule: rgba(16, 16, 16, 0.18);
+  --accent: var(--blue);
+  --contrast-surface: var(--black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
