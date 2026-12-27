@@ -3,6 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "node -e \"process.argv=['node','astro','dev']; process.env.ASTRO_TELEMETRY_DISABLED='1'; import('./node_modules/astro/bin/astro.mjs')\"",
     "build": "node -e \"process.argv=['node','astro','build']; process.env.ASTRO_TELEMETRY_DISABLED='1'; import('./node_modules/astro/bin/astro.mjs')\"",
