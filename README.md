@@ -1,65 +1,41 @@
-# Silicon & Software Portfolio Web Platform
+# Saivarshith Mitukula’s portfolio
 
-A high-performance static web application engineered with Astro 5, React 19, Tailwind CSS v4, and GSAP. Tailored for hardware-software systems engineering, digital silicon design, and developer tools.
+Engineering projects in processor architecture, digital circuits, and power electronics, alongside collaborative software work such as Kenset. Each project page describes the work and links to its repository. [Visit the portfolio](https://saivarshithm.dev) or [view the résumé](https://saivarshithm.dev/resume/).
 
-## Architecture
+## Run locally
 
-- **Core Framework:** Astro 5 Static Site Generation (SSG)
-- **Interactive Islands:** React 19 and TypeScript
-- **Styling:** Tailwind CSS v4 semantic design tokens
-- **Motion:** GSAP hardware-accelerated animations
-- **Signal Visualizer:** HTML5 Canvas 60fps oscilloscope and PWM synthesizer
-- **Live Sync:** Client-side GitHub REST API repository sync with session caching
+Use Node.js 22 and pnpm 12 to match the GitHub Pages workflow. From the repository root, run:
 
-## Key Features
-
-- **Live Oscilloscope Widget:** Real-time waveform canvas with configurable frequency, duty cycle, and calculated filter metrics.
-- **Bento Project Grid:** Asymmetric grid layout with mode filtering and cursor spotlight highlights.
-- **Repository Explorer:** Live synchronization with GitHub API, smart category tagging, and search filters.
-- **Command Menu:** Keyboard-driven modal (`Ctrl+K` / `Cmd+K`) for fast navigation and actions.
-- **Mobile Dock:** Bottom glass navigation bar optimized for touch targets and device safe areas.
-
-## Getting Started
-
-### Installation
-
-```bash
-# Clone repository
-git clone https://github.com/saivarshithm/saivarshithm.github.io.git
-cd saivarshithm.github.io
-
-# Install dependencies
-pnpm install
-
-# Run development server
+```sh
+pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-### Building for Production
+Open the local URL printed by Astro. To test the static site before pushing, run:
 
-```bash
+```sh
 pnpm run build
+pnpm run preview
 ```
 
-Build outputs are generated in the `dist/` directory, ready for deployment on GitHub Pages or any static host.
+## Update the portfolio
 
-## Project Structure
+| To change | Edit |
+| --- | --- |
+| Homepage profile, contact details, and social links | [Site configuration](src/config/site.ts) |
+| Project descriptions, team credits, cover references, and repository links | [Project index](src/content/projects.ts) |
+| Responsive project covers | [Cover sources](src/assets/covers) and the [asset generation script](scripts/generate-placeholders.mjs) |
+| Printable résumé | [Résumé page](src/pages/resume.astro) and its [data](src/data/projects.ts) |
 
-```text
-├── public/               # Static assets and .nojekyll
-├── src/
-│   ├── components/       # React interactive islands & UI components
-│   ├── data/             # Centralized project & repository configuration
-│   ├── layouts/          # Astro base layout and metadata
-│   ├── pages/            # Astro route pages
-│   └── styles/           # Global styles and Tailwind CSS v4 theme
-├── astro.config.mjs      # Astro configuration
-└── package.json          # Dependencies and scripts
-```
+Astro generates a detail page for each project in the index. After changing a cover, run `pnpm run assets` and commit the generated images in `public/images/`. Pushing to `main` runs the [deployment workflow](.github/workflows/deploy.yml), which builds and publishes `dist/` to GitHub Pages.
+
+## Security and contributions
+
+Dependabot is configured for security-fix pull requests for pnpm dependencies and GitHub Actions. Use the [security policy](SECURITY.md) to report a vulnerability privately. The [code of conduct](CODE_OF_CONDUCT.md) applies to issues, reviews, and pull requests.
 
 ## License
 
-This project is open source and available under the MIT License.
+[MIT License](LICENSE) · Copyright 2026 Saivarshith Mitukula.
 
 ---
 

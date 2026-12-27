@@ -1,21 +1,15 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+Security fixes are maintained on `main`, the branch published to [saivarshithm.dev](https://saivarshithm.dev). Reports about the site, its dependencies, and this repository’s build or deployment workflow are welcome.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Report a vulnerability privately
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+[Submit a private vulnerability report on GitHub](https://github.com/saivarshithm/saivarshithm.github.io/security/advisories/new). You can also reach the maintainer at **saivarshith.mitukula@gmail.com**.
 
-## Reporting a Vulnerability
+Include the affected URL, file, or dependency, the commit or date if known, and a description of the behavior and its impact. Redact credentials and personal information from any supporting material. Please keep sensitive details in the private report while the issue is reviewed.
 
-Use this section to tell people how to report a vulnerability.
+The maintainer will use the reporting channel to ask follow-up questions, discuss a fix, and coordinate disclosure.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Dependency updates
+
+Dependabot alerts are monitored on the default branch. Automatic security updates are enabled for eligible advisories. The [Dependabot configuration](.github/dependabot.yml) covers the root pnpm project and GitHub Actions. Fixes are reviewed through pull requests.
