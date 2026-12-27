@@ -1,4 +1,4 @@
-/* --------------------------------------------------------------------------
+﻿/* --------------------------------------------------------------------------
    Hero — dominant electric blue field
    -------------------------------------------------------------------------- */
 .hero {
@@ -74,12 +74,9 @@
 .hero-title {
   display: flex;
   flex-direction: column;
-  font-size: min(var(--text-display), 15vw);
+  font-size: clamp(1.8rem, 7.6vw, 10rem);
   line-height: 0.83;
-}
-
-.hero-title-line--offset {
-  padding-left: clamp(2rem, 13vw, 15rem);
+  white-space: nowrap;
 }
 
 .hero-title-marker {
@@ -658,3 +655,5 @@ a[href^="mailto:"] {
 }
 .fact-row dd, .contact-email span { min-width: 0; }
 .mobile-menu-meta, .not-found .meta-footer { flex-wrap: wrap; }
+
+
