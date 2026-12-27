@@ -76,11 +76,11 @@ export const projects: Project[] = [
   {
     "slug": "fpga-uart",
     "index": "05",
-    "title": "FPGA UART",
+    "title": "FPGA UART Transceiver",
     "category": "Serial Interfaces",
     "tool": "Verilog",
     "tagline": "Full-duplex serial communication at 115200 baud.",
-    "overview": "I implemented independent transmit and receive paths on an FPGA. The receiver samples at 16 times the baud rate, and a Python visualizer displays the incoming telemetry.",
+    "overview": "I designed a full-duplex UART in Verilog with separate transmit and receive state machines. The receiver uses 16× oversampling and mid-bit sampling. Configurable baud rates and parity checks support different data frames, and a Python visualizer displays the incoming telemetry.",
     "role": "Engineering project",
     "discipline": "Serial Interfaces",
     "image": {

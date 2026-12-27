@@ -30,7 +30,10 @@ const { theme, index = '01' } = Astro.props;
 
     <div class="hero-intro">
       <Reveal as="p" text={site.description} mode="words" stagger={0.02} />
-      <a class="arrow-button resume-button" href="/resume/">View résumé <span aria-hidden="true">→</span></a>
+      <nav class="resume-options" aria-label="Résumés">
+        <a class="arrow-button resume-button" href="/resumes/saivarshith-electrical.pdf">Electrical résumé (PDF) <span aria-hidden="true">→</span></a>
+        <a class="arrow-button resume-button" href="/resumes/saivarshith-digital.pdf">Digital résumé (PDF) <span aria-hidden="true">→</span></a>
+      </nav>
     </div>
 
     <div class="hero-meta">
@@ -65,5 +68,6 @@ const { theme, index = '01' } = Astro.props;
   </div>
 </section>
 <style>
-  .resume-button { margin-top: 1rem; min-height: 44px; padding: .6rem 1rem; gap: 1.25rem; }
+  .resume-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .resume-button { min-height: 44px; padding: .6rem 1rem; gap: 1.25rem; }
 </style>

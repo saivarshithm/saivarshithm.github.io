@@ -1,6 +1,6 @@
 # Saivarshith Mitukula’s portfolio
 
-Engineering projects in processor architecture, digital circuits, and power electronics, alongside collaborative software work such as Kenset. Each project page describes the work and links to its repository. [Visit the portfolio](https://saivarshithm.dev) or [view the résumé](https://saivarshithm.dev/resume/).
+Engineering projects in processor architecture, digital circuits, and power electronics, alongside collaborative software work such as Kenset. Each project page describes the work and links to its repository. [Visit the portfolio](https://saivarshithm.dev) or [view the résumés](https://saivarshithm.dev/resume/).
 
 ## Run locally
 
@@ -25,7 +25,7 @@ pnpm run preview
 | Homepage profile, contact details, and social links | [Site configuration](src/config/site.ts) |
 | Project descriptions, team credits, cover references, and repository links | [Project index](src/content/projects.ts) |
 | Responsive project covers | [Cover sources](src/assets/covers) and the [asset generation script](scripts/generate-placeholders.mjs) |
-| Printable résumé | [Résumé page](src/pages/resume.astro) and its [data](src/data/projects.ts) |
+| Digital and Electrical résumés | [Résumé links](src/pages/resume.astro) and [public PDFs](public/resumes/) |
 
 Astro generates a detail page for each project in the index. After changing a cover, run `pnpm run assets` and commit the generated images in `public/images/`. Pushing to `main` runs the [deployment workflow](.github/workflows/deploy.yml), which builds and publishes `dist/` to GitHub Pages.
 
