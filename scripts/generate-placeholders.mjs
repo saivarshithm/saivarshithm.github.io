@@ -10,7 +10,7 @@ await mkdir(projectDir, { recursive: true });
 const BLUE = '#2454FF';
 const BLACK = '#101010';
 const WHITE = '#F5F5F2';
-const covers = ['riscv-pipeline', 'space-buck-converter', 'sky130-cmos', 'wireless-power', 'fpga-uart', 'multilevel-inverter', 'kenset'];
+const covers = ['riscv-pipeline', 'space-buck-converter', 'sky130-cmos', 'wireless-power', 'fpga-uart', 'multilevel-inverter', 'kenset-demo'];
 for (const name of covers) {
   for (const width of [480, 800, 1200, 1600]) {
     const source = sharp(join(root, 'src', 'assets', 'covers', name + '.jpg')).resize(width, width * 3 / 4);

@@ -120,8 +120,8 @@ export const projects: Project[] = [
     "role": "Team contributor · Kenset",
     "discipline": "Web Development",
     "image": {
-      "name": "kenset",
-      "alt": "Kenset wordmark in white and blue on a dark background",
+      "name": "kenset-demo",
+      "alt": "Kenset Compare View showing the same signal sampled at 16 Hz and 8 Hz side by side",
       "width": 1600,
       "height": 1200
     },
