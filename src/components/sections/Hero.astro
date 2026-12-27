@@ -30,6 +30,7 @@ const { theme, index = '01' } = Astro.props;
 
     <div class="hero-intro">
       <Reveal as="p" text={site.description} mode="words" stagger={0.02} />
+      <a class="arrow-button resume-button" href="/resume/">View résumé <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="hero-meta">
@@ -63,3 +64,6 @@ const { theme, index = '01' } = Astro.props;
     <span>Scroll to explore ↓</span>
   </div>
 </section>
+<style>
+  .resume-button { margin-top: 1rem; min-height: 44px; padding: .6rem 1rem; gap: 1.25rem; }
+</style>
