@@ -1,5 +1,6 @@
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = process.cwd();
@@ -12,20 +13,25 @@ const BLACK = '#101010';
 const WHITE = '#F5F5F2';
 const covers = ['riscv-pipeline', 'space-buck-converter', 'sky130-cmos', 'wireless-power', 'fpga-uart', 'multilevel-inverter', 'kenset-demo'];
 for (const name of covers) {
+  const sourcePath = join(root, 'src', 'assets', 'covers', `${name}.jpg`);
+  if (!existsSync(sourcePath)) continue;
   for (const width of [480, 800, 1200, 1600]) {
-    const source = sharp(join(root, 'src', 'assets', 'covers', name + '.jpg')).resize(width, width * 3 / 4);
+    const source = sharp(sourcePath).resize(width, Math.round(width * 3 / 4));
     await source.webp({ quality: 80 }).toFile(join(projectDir, `${name}-${width}.webp`));
     await source.avif({ quality: 53, effort: 4 }).toFile(join(projectDir, `${name}-${width}.avif`));
   }
 }
 
-// Build responsive crops from the portfolio portrait.
-for (const width of [480, 800, 1200]) {
-  const base = sharp(join(imageDir, 'saivarshith.jpg'))
-    .extract({ left: 266, top: 0, width: 1024, height: 1024 })
-    .resize(width, width);
-  await base.webp({ quality: 82, effort: 5 }).toFile(join(imageDir, `saivarshith-square-${width}.webp`));
-  await base.avif({ quality: 62, effort: 4 }).toFile(join(imageDir, `saivarshith-square-${width}.avif`));
+// Build responsive crops from the portfolio portrait when source is present.
+const portraitSource = join(root, 'src', 'assets', 'saivarshith-source.jpg');
+if (existsSync(portraitSource)) {
+  for (const width of [480, 800, 1200]) {
+    const base = sharp(portraitSource)
+      .extract({ left: 266, top: 0, width: 1024, height: 1024 })
+      .resize(width, width);
+    await base.webp({ quality: 82, effort: 5 }).toFile(join(imageDir, `saivarshith-square-${width}.webp`));
+    await base.avif({ quality: 62, effort: 4 }).toFile(join(imageDir, `saivarshith-square-${width}.avif`));
+  }
 }
 
 // Open Graph card (1200x630)

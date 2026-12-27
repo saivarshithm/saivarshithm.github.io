@@ -1,6 +1,4 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -23,8 +21,7 @@ const robots = () => ({
 export default defineConfig({
   site: site.url,
   output: 'static',
-  integrations: [react(), sitemap(), robots()],
-  vite: { plugins: [tailwindcss()] },
+  integrations: [sitemap(), robots()],
   build: {
     inlineStylesheets: 'auto',
   },
