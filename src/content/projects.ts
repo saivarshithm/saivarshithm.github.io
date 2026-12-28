@@ -10,7 +10,10 @@ export const projects: Project[] = [
     "tagline": "A five-stage pipeline with a two-level cache.",
     "overview": "I built a 32-bit RISC-V core with separate instruction and data paths. Forwarding lets dependent instructions use results before writeback, and hazard detection stalls the pipeline when a value still needs time to arrive.",
     "role": "Engineering project",
-    "discipline": "Processor Architecture",
+    "highlights": [
+      {"label": "Pipeline", "value": "5 stages"},
+      {"label": "Cache hierarchy", "value": "2 levels"}
+    ],
     "image": {
       "name": "riscv-pipeline",
       "alt": "Concept illustration of five translucent pipeline stages above a processor die",
@@ -28,7 +31,10 @@ export const projects: Project[] = [
     "tagline": "A regulated 5 V rail for a spacecraft battery bus.",
     "overview": "At ISRO’s U. R. Rao Satellite Centre, I designed and simulated a closed-loop buck converter for an 11–42 V input. Its 100 kHz switching stage supplies 4 A at 5 V.",
     "role": "Research intern",
-    "discipline": "Space Power",
+    "highlights": [
+      {"label": "Input range", "value": "11–42 V"},
+      {"label": "Regulated output", "value": "5 V at 4 A"}
+    ],
     "image": {
       "name": "space-buck-converter",
       "alt": "Concept illustration of a buck converter with a copper-wound inductor",
@@ -46,7 +52,10 @@ export const projects: Project[] = [
     "tagline": "Measuring how transistor sizing changes inverter delay.",
     "overview": "I swept the input voltage of a 130 nm CMOS inverter to extract its noise margins. Adjusting transistor width-to-length ratios brought the simulated rise delay down from 148 ps to 37 ps.",
     "role": "Engineering project",
-    "discipline": "Digital VLSI",
+    "highlights": [
+      {"label": "Process node", "value": "130 nm"},
+      {"label": "Simulated rise delay", "value": "148 → 37 ps"}
+    ],
     "image": {
       "name": "sky130-cmos",
       "alt": "Concept illustration of patterned CMOS layers above a silicon substrate",
@@ -64,7 +73,10 @@ export const projects: Project[] = [
     "tagline": "Resonant coupling across a 25 mm air gap.",
     "overview": "I paired a wireless power prototype with a 3D finite-element model of its coils. At 85 kHz, I compared flux linkage and coupling and examined how ferrite bars and aluminum shielding changed the field.",
     "role": "Engineering project",
-    "discipline": "Electromagnetics",
+    "highlights": [
+      {"label": "Operating frequency", "value": "85 kHz"},
+      {"label": "Coil spacing", "value": "25 mm"}
+    ],
     "image": {
       "name": "wireless-power",
       "alt": "Concept illustration of magnetic flux between two copper coils",
@@ -82,7 +94,10 @@ export const projects: Project[] = [
     "tagline": "Full-duplex serial communication at 115200 baud.",
     "overview": "I designed a full-duplex UART in Verilog with separate transmit and receive state machines. The receiver uses 16× oversampling and mid-bit sampling. Configurable baud rates and parity checks support different data frames, and a Python visualizer displays the incoming telemetry.",
     "role": "Engineering project",
-    "discipline": "Serial Interfaces",
+    "highlights": [
+      {"label": "Serial rate", "value": "115,200 baud"},
+      {"label": "Receive sampling", "value": "16×"}
+    ],
     "image": {
       "name": "fpga-uart",
       "alt": "Concept illustration of FPGA probe connections and serial signal traces",
@@ -100,7 +115,10 @@ export const projects: Project[] = [
     "tagline": "A five-level output built from cascaded H-bridges.",
     "overview": "I modeled a cascaded H-bridge inverter in MATLAB and Simulink and drove its switches with multicarrier sinusoidal PWM. The simulated output had less than 4.8% total harmonic distortion.",
     "role": "Engineering project",
-    "discipline": "Power Electronics",
+    "highlights": [
+      {"label": "Output waveform", "value": "5 levels"},
+      {"label": "Modulation", "value": "Sinusoidal PWM"}
+    ],
     "image": {
       "name": "multilevel-inverter",
       "alt": "Concept illustration of a stepped inverter waveform and its sinusoidal guide",
@@ -118,7 +136,10 @@ export const projects: Project[] = [
     "tagline": "A shared library of course materials for NITK students.",
     "overview": "I worked with the Kenset team on an academic resource library for NITK Surathkal. Students can search for course notes, slides and past exam papers, preview a file in the browser, and download the materials they need.",
     "role": "Team contributor · Kenset",
-    "discipline": "Web Development",
+    "highlights": [
+      {"label": "Contribution", "value": "Team project"},
+      {"label": "Audience", "value": "NITK students"}
+    ],
     "image": {
       "name": "kenset-demo",
       "alt": "Kenset Compare View showing the same signal sampled at 16 Hz and 8 Hz side by side",

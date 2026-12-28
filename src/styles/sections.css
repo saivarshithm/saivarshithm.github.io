@@ -512,11 +512,25 @@
   padding-block: calc(5rem + env(safe-area-inset-top) + 0.75rem) clamp(1.5rem, 4vw, 3rem);
 }
 
-.detail-back {
+.detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
   min-height: 44px;
   margin-bottom: 0.75rem;
   font-size: var(--text-small);
   font-weight: 600;
+}
+
+.detail-actions a { min-height: 44px; }
+.detail-meta .detail-highlight dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
 }
 
 .detail-title {

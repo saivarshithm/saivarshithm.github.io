@@ -20,7 +20,7 @@ export interface Project {
   /** Neutral placeholder copy — replace with real project narrative. */
   overview: string;
   role: string;
-  discipline: string;
+  highlights: { label: string; value: string }[];
   image: ProjectImage;
   /** Optional external link; omit when there is no live URL. */
   externalUrl?: string;

@@ -32,10 +32,14 @@ const { project, next, nextIndex } = Astro.props;
     data-nav-theme="dark"
   >
     <div class="container">
-      <a class="detail-back line-link" href="/#projects">
-        <span class="line-link-arrow" aria-hidden="true">←</span>
-        <span>All projects</span>
-      </a>
+      <nav class="detail-actions" aria-label="Project links">
+        <a class="line-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+        {project.externalUrl && (
+          <a class="line-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">
+            View repository <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </nav>
 
       <Reveal
         as="h1"
@@ -47,10 +51,6 @@ const { project, next, nextIndex } = Astro.props;
 
       <dl class="detail-meta">
         <div>
-          <dt>Index</dt>
-          <dd>{project.index}</dd>
-        </div>
-        <div>
           <dt>Category</dt>
           <dd>{project.category}</dd>
         </div>
@@ -58,10 +58,12 @@ const { project, next, nextIndex } = Astro.props;
           <dt>Tool</dt>
           <dd>{project.tool}</dd>
         </div>
-        <div>
-          <dt>Discipline</dt>
-          <dd>{project.discipline}</dd>
-        </div>
+        {project.highlights.map(({ label, value }) => (
+          <div class="detail-highlight">
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -88,11 +90,7 @@ const { project, next, nextIndex } = Astro.props;
       </figure>
       <div class="meta-footer" style="padding-inline: 0; border: 0;">
         <span class="micro">Figure — {project.image.alt}</span>
-        {project.externalUrl && (
-          <a class="line-link" href={project.externalUrl} target="_blank" rel="noopener noreferrer">
-            View repository <span class="line-link-arrow" aria-hidden="true">↗</span>
-          </a>
-        )}
+
       </div>
     </div>
   </section>
